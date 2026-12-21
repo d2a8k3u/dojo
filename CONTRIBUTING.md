@@ -39,3 +39,7 @@ Then run `/dojo:brainstorm`, `/dojo:sparring`, `/dojo:spike` or `/dojo:review` i
 - Scripts are TypeScript that Node runs directly, so only syntax Node can strip (no `enum`, `namespace` or parameter properties). Standard library only, and every change starts with a failing test.
 - Skill and agent text follows `shared/voice.md`.
 - An agent description starts with "Only for the dojo skills", because Claude picks agents by their description and would otherwise use them for unrelated work.
+
+## Report a problem
+
+Open an issue with the bug or feature template, and ask questions in [Discussions](https://github.com/d2a8k3u/dojo/discussions/categories/q-a). Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes.
