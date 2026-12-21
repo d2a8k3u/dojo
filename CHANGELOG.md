@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-21)
+
+- The plugin description is one line, so it fits the `/plugin` listing and the marketplace.
+- The README opens with the problem dojo solves and shows a sample round, how the commands connect, answers to common questions and how to update.
+
 ## 0.1.0 (2026-12-21)
 
 - `/dojo:brainstorm` opens up a problem or develops an idea into a shortlist of 2 to 5 options, each with what must be true, its biggest risk and its cheapest test.

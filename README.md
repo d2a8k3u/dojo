@@ -1,11 +1,13 @@
 # dojo
 
+![You decide, Claude brings facts and argues back: a sparring round with two questions, a default and a pre-mortem.](docs/images/banner.png)
+
 [![CI status](https://github.com/d2a8k3u/dojo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/d2a8k3u/dojo/actions/workflows/ci.yml)
 [![latest release](https://img.shields.io/github/v/release/d2a8k3u/dojo)](https://github.com/d2a8k3u/dojo/releases/latest)
 [![license](https://img.shields.io/github/license/d2a8k3u/dojo)](LICENSE)
 [![Node 22.18 or newer](https://img.shields.io/badge/node-%E2%89%A522.18-blue)](CONTRIBUTING.md#set-up)
 
-Four Claude Code commands for thinking a problem through before you build it. They put every decision to you with a recommendation, take facts only from sources read during the session, and write the outcome down for other skills to build on.
+Before you build, the expensive mistakes are the decisions nobody asked you about and the facts nobody checked. dojo is four Claude Code commands that put each of those decisions to you with a recommendation, check facts in sources read during the session, and write the outcome down for other skills to build on.
 
 ## Install
 
@@ -27,11 +29,71 @@ The lessons store and the session digest need Node 22.18 or newer. Without it th
 
 Each command runs on its own. They hand over in one conversation or through a saved file: sparring starts from a shortlist or continues a decision record, spike takes an open item of a record or a Must be true line of a shortlist.
 
-## What it does to your project
+## What a round looks like
 
-- Facts come from sources read in the session, by the command itself or by the plugin's agents: `researcher` reads the code, `scout` reads the web and dates every source, `ideator` generates options, `prototyper` builds spikes, and `probe`, `security-probe` and `performance-probe` attack the claims a hard-to-reverse decision rests on.
-- Your project only changes when you say so: a saved record, a spike prototype in its own worktree under `.agent-docs/worktrees/` on a separate branch, or the fixes you pick in a session review.
-- Lessons from decision reviews go to your memory plugin when you have one, otherwise to the plugin's data folder. Sparring and brainstorm bring back up to five that match the next subject.
+An example of the format, not output from a real session. You answer by number, and defaults only when you want to veto one.
+
+```text
+Q1. Invalidate on save. Should a guide's cached page be dropped every time an editor saves the guide?
+Why it matters: until it is dropped, guests see the old prices.
+Recommendation: yes, because saves are rare and a miss costs one render. Verified: guides/signals.py:42. One-way door.
+
+Q2. TTL for anonymous pages. Should a cached page also expire after 5 minutes without a save?
+Why it matters: a change that skips the save path then stays stale for 5 minutes at most.
+Recommendation: yes, because the nightly import changes prices without saving guides. Assumption. Two-way door.
+
+S1. The cache key includes the locale: the project already caches menus per language.
+```
+
+## How the commands fit together
+
+```mermaid
+flowchart LR
+  B["/dojo:brainstorm"] -- "shortlist.md" --> S["/dojo:sparring"]
+  S -- "open item" --> K["/dojo:spike"]
+  K -- "verdict" --> S
+  S -- "decision-record.md" --> Build["you build it"]
+  Build --> R["/dojo:review"]
+  R -- "lessons" --> S
+  R -- "lessons" --> B
+```
+
+Lessons from a decision review come back at the start of the next brainstorm or sparring session in the same project, as questions marked "from a past review".
+
+## Questions
+
+### Where do the facts come from?
+
+From sources read in the session, by the command itself or by the plugin's agents: `researcher` reads the code, `scout` reads the web and dates every source, `ideator` generates options, `prototyper` builds spikes, and `probe`, `security-probe` and `performance-probe` attack the claims a hard-to-reverse decision rests on. A fact nobody could verify is marked as an assumption.
+
+### Does it change my project?
+
+Only when you say so: a record you ask it to save, a spike prototype in its own worktree under `.agent-docs/worktrees/` on a separate branch, or the fixes you pick in a session review.
+
+### How many agents does a session start?
+
+Sparring starts up to three researchers or scouts per round, plus one probe for each finding a hard-to-reverse decision rests on. Brainstorm starts four per wide pass and three for deepening, a spike as many as its approved plan says, and a decision review up to three. Each command asks you before it goes past that.
+
+### Where do the lessons go?
+
+To your memory plugin when you have one, otherwise to the plugin's data folder. Sparring and brainstorm bring back up to five that match the next subject.
+
+### What about secrets in session transcripts?
+
+Session review reads a digest of the transcript, never the whole file. The digest redacts tokens, passwords, API keys and credentials in URLs, and clips long text.
+
+## Update
+
+```sh
+claude plugin marketplace update d2a8k3u-construct
+claude plugin update dojo@d2a8k3u-construct
+```
+
+Start a new session to load the update.
+
+## Where it comes from
+
+The name of Matt Pocock's [grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) skill gave me the idea. I only heard about it and never actually tried it, but it named a problem I kept running into: a model always finds a solution, usually the shortest path to a working prototype. The facts under it aren't always checked, and it misses my instructions in the details, often ones I forgot to mention, so it rarely ends up ready for production. dojo asks about those details before anything gets built, checks the facts in sources and writes the decisions down.
 
 ## License
 
