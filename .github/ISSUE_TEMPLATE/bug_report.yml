@@ -1,0 +1,51 @@
+name: Bug report
+description: A command, an agent or one of the scripts does something wrong, throws an error or stops.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: The release you installed, or `version` in `.claude-plugin/plugin.json` of your copy.
+    validations:
+      required: true
+  - type: dropdown
+    id: command
+    attributes:
+      label: Where it happened
+      options:
+        - /dojo:brainstorm
+        - /dojo:sparring
+        - /dojo:spike
+        - /dojo:review
+        - An agent on its own
+        - The lessons store or the session digest script
+        - Install
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Claude Code version, Node version and OS
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The command, the subject you gave it and what you answered. Use made-up content, and never paste a session transcript, because it holds your code and conversation.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What the command or agent did, or the error message. Remove personal data and secrets first.
+    validations:
+      required: true
