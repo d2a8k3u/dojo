@@ -1,0 +1,23 @@
+{
+  "name": "dojo",
+  "version": "0.1.0",
+  "description": "Think problems through before you build. Brainstorm opens up a problem or develops your idea into a fact-checked shortlist; sparring interviews you in rounds until every decision is settled and ends with a decision record other skills can build on; spike settles an open question with criteria fixed in advance and a throwaway prototype, measurement, research or a script for asking people; review looks back at a decision against reality, keeping the lessons for later sessions, or at an agent session to fix its environment. Facts come from sources read in the session, never from model memory.",
+  "author": {
+    "name": "David Kulhanek",
+    "url": "https://github.com/d2a8k3u"
+  },
+  "homepage": "https://github.com/d2a8k3u/dojo",
+  "repository": "https://github.com/d2a8k3u/dojo",
+  "license": "Apache-2.0",
+  "keywords": [
+    "decision-making",
+    "design-review",
+    "interview",
+    "architecture",
+    "security",
+    "performance",
+    "product",
+    "writing",
+    "claude-code"
+  ]
+}
