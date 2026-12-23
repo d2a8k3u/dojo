@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-23)
+
+- Installing the plugin no longer downloads its development packages, about 89 MB.
+
 ## 0.1.1 (2026-12-21)
 
 - The plugin description is one line, so it fits the `/plugin` listing and the marketplace.

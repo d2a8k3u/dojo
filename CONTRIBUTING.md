@@ -2,7 +2,7 @@
 
 ## Set up
 
-Clone the repository, then in its folder:
+Clone the repository, then in its `dev` folder:
 
 ```sh
 npm ci
@@ -12,9 +12,11 @@ You need Node 22.18 or newer. `npm run validate` also needs the Claude Code CLI.
 
 ## Check
 
+In `dev`:
+
 ```sh
 npm run check      # type check, biome, tests
-npm run validate   # claude plugin validate --strict .
+npm run validate   # claude plugin validate --strict
 ```
 
 CI runs `npm run check` on Ubuntu and macOS with Node 22.18 and 24.
@@ -22,7 +24,7 @@ CI runs `npm run check` on Ubuntu and macOS with Node 22.18 and 24.
 ## Try a change
 
 ```sh
-claude --plugin-dir <path to this folder>
+claude --plugin-dir <path to the repository>
 ```
 
 Then run `/dojo:brainstorm`, `/dojo:sparring`, `/dojo:spike` or `/dojo:review` in that session.
@@ -33,6 +35,7 @@ Then run `/dojo:brainstorm`, `/dojo:sparring`, `/dojo:spike` or `/dojo:review` i
 - `shared/`: voice, lenses, evidence rules, agent briefing, lessons and saving, read by the commands and agents that need them.
 - `agents/`: the plugin's agents.
 - `scripts/`: the lessons store and the session digest the commands run; their tests are in `tests/`.
+- `dev/`: the npm package with the type checker and the linter. Keep the lockfile here, because Claude Code installs the packages of a lockfile in the plugin root for every user.
 
 ## Rules
 
