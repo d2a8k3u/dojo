@@ -28,8 +28,11 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+          cache-dependency-path: dev/package-lock.json
       - run: npm ci
+        working-directory: dev
       - run: npm run check
+        working-directory: dev
 
   result:
     name: Types + lint + tests
