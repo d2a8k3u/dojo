@@ -6,6 +6,7 @@
 [![latest release](https://img.shields.io/github/v/release/d2a8k3u/dojo)](https://github.com/d2a8k3u/dojo/releases/latest)
 [![license](https://img.shields.io/github/license/d2a8k3u/dojo)](LICENSE)
 [![Node 22.18 or newer](https://img.shields.io/badge/node-%E2%89%A522.18-blue)](CONTRIBUTING.md#set-up)
+[![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/d2a8k3u-sparring/badge)](https://www.skillsdirectory.com/skills/d2a8k3u-sparring)
 
 Before you build, the expensive mistakes are the decisions nobody asked you about and the facts nobody checked. dojo is four Claude Code commands that put each of those decisions to you with a recommendation, check facts in sources read during the session, and write the outcome down for other skills to build on.
 
